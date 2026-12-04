@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>အတိုး တွက်စက်</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, large, kind — a tool for a mother who finds Excel hard.
+   IDEA: a passbook page — type the money, see what comes back.
+   PICTURE: the live result (two big totals + the gap) with a growth chart.
+   COLOUR and TYPE: ice ground, ink text, one pink accent for "extra money"; Noto Sans Myanmar, Space Grotesk for figures.
+   LAYOUT: inputs then result, one column on phones, two above 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--card:light-dark(#ffffff,#0d3140);--ink:light-dark(#06222e,#e6f4f9);--soft:light-dark(#3f6170,#9fc0cc);--line:light-dark(#b9d9e4,#1e4a5b);--pink:#ff2e7e;--green:light-dark(#0f8a4a,#4fd68a);--blue:light-dark(#2a7fa3,#6cc3e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "Noto Sans Myanmar","Myanmar Text",Padauk,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(4vw,14px);max-width:1240px;margin:auto}
+.num{font-family:"Space Grotesk","Noto Sans Myanmar",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+h1{font-size:clamp(28px,5vw,42px);line-height:1.55;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 20px}
+.grid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.card{background:var(--card);border-radius:18px;padding:clamp(16px,3vw,28px)}
+label{display:block;font-weight:600;margin:0 0 6px}
+.field{margin-bottom:22px}
+.inrow{display:flex;align-items:center;gap:10px}
+input{font:inherit;font-size:24px;font-family:"Space Grotesk",sans-serif;width:100%;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:56px}
+input:focus{outline:3px solid var(--pink);outline-offset:1px}
+.unit{white-space:nowrap;color:var(--soft)}
+.hint{color:var(--soft);font-size:15px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+button{font:inherit;font-size:16px;min-height:44px;padding:4px 14px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.res{display:grid;gap:18px}
+.box{border-radius:14px;padding:18px 20px;border:2px solid var(--line);line-height:1.9}
+.box .t{font-weight:600;margin-bottom:8px}
+.box .big{font-size:clamp(30px,6vw,42px);font-weight:700;line-height:1.6;margin-bottom:6px}
+.box .k{color:var(--soft);font-size:16px;line-height:1.9}
+.box .k div{white-space:nowrap}
+.box.c{border-color:var(--blue)}
+.box.d{background:#0f8a4a;border-color:#0f8a4a;color:#fff}
+.box.d .k{color:#dcf7e7}
+.fig{position:relative;height:300px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:16px;font-size:15px;color:var(--soft);margin-top:6px}
+.leg i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-inline-end:6px}
+</style>
+<div class="band">
+  <h1>အတိုး တွက်စက် — ရိုးရိုးအတိုး နှင့် အတိုးပေါ်အတိုး</h1>
+  <p class="sub">အောက်က အကွက်တွေမှာ ဂဏန်းရိုက်ထည့်ရုံပါပဲ (၁၂၃ ဖြစ်ဖြစ် 123 ဖြစ်ဖြစ် ရပါတယ်)။ အဖြေက ချက်ချင်း ပြောင်းပေးပါတယ်။</p>
+  <div class="grid">
+    <div class="card">
+      <div class="field">
+        <label for="p">၁။ ချေးငွေ / အရင်းငွေ</label>
+        <div class="inrow"><input id="p" type="text" inputmode="decimal" autocomplete="off" value="၄၀၀"><span class="unit">သိန်း</span></div>
+        <div class="hint">= <span id="pk" class="num"></span> ကျပ်</div>
+      </div>
+      <div class="field">
+        <label for="r">၂။ လစဉ် အတိုးနှုန်း</label>
+        <div class="inrow"><input id="r" type="text" inputmode="decimal" autocomplete="off" value="၂.၅"><span class="unit">% (တစ်လ)</span></div>
+        <div class="hint">၁၀၀ ကျပ်လျှင် တစ်လ <span id="rk" class="num"></span> ကျပ်</div>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label for="m">၃။ ကာလ (လ အရေအတွက်)</label>
+        <div class="inrow"><input id="m" type="text" inputmode="numeric" autocomplete="off" value="၃၆"><span class="unit">လ</span></div>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="res">
+        <div class="box"><div class="t">ရိုးရိုးအတိုး (Compounding မယူ) — စုစုပေါင်းပြန်ရငွေ</div>
+          <div class="big num" id="sT"></div><div class="k" id="sK"></div></div>
+        <div class="box c"><div class="t">အတိုးပေါ်အတိုး (Compounding ယူ) — စုစုပေါင်းပြန်ရငွေ</div>
+          <div class="big num" id="cT"></div><div class="k" id="cK"></div></div>
+        <div class="box d"><div class="t">အတိုးပေါ်အတိုး ယူရင် ပိုရမည့်ငွေ</div>
+          <div class="big num" id="dT"></div><div class="k" id="dK"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+h2{font-size:26px;line-height:1.6;margin:0 0 6px}
+table{width:100%;border-collapse:collapse;font-size:16px;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{padding:12px 14px;line-height:1.8;border-bottom:1px solid var(--line);text-align:right}
+th{font-weight:600;font-size:14px;color:var(--soft);vertical-align:bottom;line-height:1.5}
+th:first-child,td:first-child{text-align:left}
+td.plus{color:var(--green);font-weight:700}
+tr.ms td{font-weight:700}
+details{margin-top:28px}
+.card>.leg{margin-top:10px}
+summary{cursor:pointer;font-size:20px;font-weight:600;padding:12px 18px;background:var(--card);border-radius:14px;min-height:44px}
+details[open] summary{margin-bottom:12px}
+.note{color:var(--soft);font-size:15px;margin-top:20px}
+</style>
+<div class="band" style="padding-top:0">
+  <h2>ကာလအလိုက် အကျဉ်းချုပ် (သိန်း)</h2>
+  <p class="sub" style="margin-bottom:12px">၆ လ၊ ၁ နှစ်၊ ၂ နှစ်၊ ၃ နှစ် အလိုက် ပြန်ရမည့်ငွေ</p>
+  <div class="scroll"><table id="mt"></table></div>
+
+  <details>
+    <summary>လအလိုက် ငွေတိုးပုံ ဂရပ် ကြည့်ရန် နှိပ်ပါ</summary>
+    <div class="card">
+      <div class="fig" id="fig"><svg id="sv" role="img" aria-label="လအလိုက် ငွေတိုးပုံ ဂရပ်"></svg></div>
+      <div class="leg"><span><i style="background:var(--soft)"></i>ရိုးရိုးအတိုး</span><span><i style="background:var(--blue)"></i>အတိုးပေါ်အတိုး</span><span><i style="background:var(--green)"></i>ပိုရငွေ</span></div>
+    </div>
+  </details>
+
+  <h2 style="margin-top:32px">လစဉ် အသေးစိတ်ဇယား (သိန်း)</h2>
+  <div class="scroll"><table id="ft"></table></div>
+  <style>
+  .how{margin-top:36px}
+  .how .card{margin-bottom:18px;line-height:1.95}
+  .how h3{font-size:21px;line-height:1.6;margin:0 0 8px}
+  .how ol{margin:8px 0 0;padding-inline-start:1.4em}
+  .how li{margin-bottom:10px}
+  .eq{display:block;background:var(--bg);border-radius:10px;padding:10px 14px;margin:8px 0;font-weight:600;overflow-x:auto}
+  .ex{border-inline-start:4px solid var(--green);padding-inline-start:14px;margin-top:12px}
+  </style>
+  <section class="how">
+    <h2>တွက်ချက်ပုံ ရှင်းလင်းချက် (ကိုယ်တိုင် တွက်ကြည့်နိုင်ရန်)</h2>
+    <p class="sub">ဥပမာတွေက အပေါ်မှာ ထည့်ထားတဲ့ ဂဏန်းတွေနဲ့ တွက်ပြထားပါတယ်။ ဂဏန်းပြောင်းရင် ဥပမာလည်း လိုက်ပြောင်းပါတယ်။ (၁ သိန်း = ၁၀၀,၀၀၀ ကျပ်)</p>
+
+    <div class="card">
+      <h3>က။ ရိုးရိုးအတိုး (Compounding မယူ)</h3>
+      <p style="margin:0">မူလအရင်းငွေပေါ်မှာပဲ အတိုးတွက်တာမို့ လတိုင်း အတိုး အတူတူပဲ ရပါတယ်။</p>
+      <ol>
+        <li>တစ်လ အတိုး တွက်ပါ။<span class="eq">တစ်လအတိုး = အရင်းငွေ × အတိုးနှုန်း ÷ ၁၀၀</span></li>
+        <li>လ အရေအတွက်နဲ့ မြှောက်ပါ။<span class="eq">အတိုးစုစုပေါင်း = တစ်လအတိုး × လ အရေအတွက်</span></li>
+        <li>အရင်းငွေကို ပြန်ပေါင်းပါ။<span class="eq">ပြန်ရငွေ = အရင်းငွေ + အတိုးစုစုပေါင်း</span></li>
+      </ol>
+      <div class="ex" id="exS"></div>
+    </div>
+
+    <div class="card">
+      <h3>ခ။ အတိုးပေါ်အတိုး (Compounding ယူ)</h3>
+      <p style="margin:0">လတိုင်း ရတဲ့အတိုးကို အရင်းထဲ ပေါင်းထည့်ပြီး နောက်လမှာ အဲဒီ ငွေပမာဏ အသစ်ပေါ်က အတိုးတွက်ပါတယ်။ ဒါကြောင့် လကြာလေ အတိုးများလေ ဖြစ်ပါတယ်။</p>
+      <ol>
+        <li>ဒီလ အရင်းငွေပေါ်က အတိုး တွက်ပါ။<span class="eq">ဒီလအတိုး = ဒီလအရင်း × အတိုးနှုန်း ÷ ၁၀၀</span></li>
+        <li>အတိုးကို အရင်းထဲ ပေါင်းပါ။ အဲဒါက နောက်လအတွက် အရင်းငွေ ဖြစ်ပါတယ်။<span class="eq">နောက်လအရင်း = ဒီလအရင်း + ဒီလအတိုး</span></li>
+        <li>လ ကုန်တဲ့အထိ အဆင့် ၁ နဲ့ ၂ ကို ထပ်ခါထပ်ခါ လုပ်ပါ။</li>
+      </ol>
+      <div class="ex" id="exC"></div>
+    </div>
+
+    <div class="card">
+      <h3>ဂ။ ဂဏန်းပေါင်းစက် (calculator) နဲ့ အမြန်တွက်နည်း</h3>
+      <ol id="exQ"></ol>
+    </div>
+
+    <div class="card">
+      <h3>ဃ။ ပိုရငွေ</h3>
+      <span class="eq">ပိုရငွေ = အတိုးပေါ်အတိုး ပြန်ရငွေ − ရိုးရိုးအတိုး ပြန်ရငွေ</span>
+      <div class="ex" id="exD"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const MY='၀၁၂၃၄၅၆၇၈၉';
+const loc=s=>String(s).replace(/\d/g,d=>MY[d]);
+const num=id=>parseFloat($(id).value.replace(/[၀-၉]/g,c=>MY.indexOf(c)).replace(/[,\s]/g,''));
+const f2=n=>loc(n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}));
+const f0=n=>loc(Math.round(n).toLocaleString('en-US'));
+const mLabel=m=>{const y=m/12;return loc(m+' လ')+(m%6===0?' ('+loc(String(y))+' နှစ်)':'')};
+
+const presets=[6,12,24,36,60];
+$('chips').innerHTML=presets.map(v=>`<button data-m="${v}">${loc(v+' လ')}</button>`).join('');
+
+function calc(){
+  const P=Math.max(0,num('p')||0);
+  const r=Math.max(0,num('r')||0)/100;
+  let M=Math.round(num('m')||0);M=Math.min(600,Math.max(1,M));
+  const rows=[];let bal=P;
+  for(let i=1;i<=M;i++){
+    const ci=bal*r;bal+=ci;
+    const s=P+P*r*i;
+    rows.push({i,si:P*r,sTot:s,open:bal-ci,ci,cInt:bal-P,cTot:bal,d:bal-s});
+  }
+  return{P,r,M,rows};
+}
+
+function draw(d){
+  const s=$('sv'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const L=W<520?44:60,R=12,T=12,B=30;
+  const max=Math.max(...d.rows.map(x=>x.cTot),d.P)*1.05||1;
+  const X=i=>L+(W-L-R)*(i/d.M),Y=v=>T+(H-T-B)*(1-v/max);
+  const path=k=>'M'+X(0)+','+Y(d.P)+d.rows.map(x=>'L'+X(x.i).toFixed(1)+','+Y(x[k]).toFixed(1)).join('');
+  let g='';
+  for(let k=0;k<=4;k++){const v=max*k/4;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+5}" text-anchor="end" font-size="13" fill="var(--soft)">${loc(Math.round(v).toLocaleString('en-US'))}</text>`}
+  const step=d.M<=12?(W<520?3:1):d.M<=36?6:12;
+  for(let i=0;i<=d.M;i+=step)g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="13" fill="var(--soft)">${loc(String(i))}</text>`;
+  const last=d.rows[d.rows.length-1];
+  const fill=`M${X(0)},${Y(d.P)}`+d.rows.map(x=>`L${X(x.i)},${Y(x.cTot)}`).join('')+d.rows.slice().reverse().map(x=>`L${X(x.i)},${Y(x.sTot)}`).join('')+'Z';
+  s.innerHTML=g+`<path d="${fill}" fill="var(--green)" opacity=".2"/><path d="${path('sTot')}" fill="none" stroke="var(--soft)" stroke-width="3"/><path d="${path('cTot')}" fill="none" stroke="var(--blue)" stroke-width="3.5"/><circle cx="${X(d.M)}" cy="${Y(last.cTot)}" r="5" fill="var(--blue)"/>`;
+}
+
+let D;
+function render(){
+  D=calc();const{P,r,M,rows}=D;const last=rows[rows.length-1];
+  $('pk').textContent=f0(P*1e5);
+  $('rk').textContent=loc(String(+(r*100).toFixed(4)));
+  $('sT').textContent=f2(last.sTot)+' သိန်း';
+  $('sK').innerHTML='<div>= '+f0(last.sTot*1e5)+' ကျပ်</div><div>အတိုးချည်း '+f2(last.sTot-P)+' သိန်း</div>';
+  $('cT').textContent=f2(last.cTot)+' သိန်း';
+  $('cK').innerHTML='<div>= '+f0(last.cTot*1e5)+' ကျပ်</div><div>အတိုးချည်း '+f2(last.cInt)+' သိန်း</div>';
+  $('dT').textContent='+ '+f2(last.d)+' သိန်း';
+  $('dK').innerHTML='<div>= + '+f0(last.d*1e5)+' ကျပ်</div><div>'+mLabel(M)+' အကြာမှာ</div>';
+  for(const b of document.querySelectorAll('[data-m]'))b.setAttribute('aria-pressed',+b.dataset.m===M);
+
+  const ms=[6,12,24,36,M].filter((v,i,a)=>v<=M&&a.indexOf(v)===i).sort((a,b)=>a-b);
+  $('mt').innerHTML='<tr><th>ကာလ</th><th>ရိုးရိုးအတိုး<br>စုစုပေါင်း</th><th>အတိုးပေါ်အတိုး<br>စုစုပေါင်း</th><th>ပိုရငွေ</th><th>ပိုရငွေ (ကျပ်)</th></tr>'+
+    ms.map(m=>{const x=rows[m-1];return`<tr><td>${mLabel(m)}</td><td class="num">${f2(x.sTot)}</td><td class="num">${f2(x.cTot)}</td><td class="num plus">+${f2(x.d)}</td><td class="num plus">+${f0(x.d*1e5)}</td></tr>`}).join('');
+
+  $('ft').innerHTML='<tr><th>လ</th><th>ရိုးရိုး<br>ထိုလအတိုး</th><th>ရိုးရိုး<br>စုစုပေါင်း</th><th>အတိုးပေါ်အတိုး<br>လဆန်းအရင်း</th><th>အတိုးပေါ်အတိုး<br>ထိုလအတိုး</th><th>အတိုးပေါ်အတိုး<br>စုစုပေါင်း</th><th>ပိုရငွေ</th></tr>'+
+    rows.map(x=>`<tr class="${x.i%6===0?'ms':''}"><td class="num">${loc(String(x.i))}</td><td class="num">${f2(x.si)}</td><td class="num">${f2(x.sTot)}</td><td class="num">${f2(x.open)}</td><td class="num">${f2(x.ci)}</td><td class="num">${f2(x.cTot)}</td><td class="num plus">+${f2(x.d)}</td></tr>`).join('');
+  draw(D);
+  {const pct=loc(String(+(r*100).toFixed(4))),mi=P*r,last=rows[rows.length-1],f=loc(String(+(1+r).toFixed(6)));
+   $('exS').innerHTML=`<b>ဥပမာ</b> — အရင်း ${f2(P)} သိန်း၊ တစ်လ ${pct}%၊ ${mLabel(M)}<br>တစ်လအတိုး = ${f2(P)} × ${pct} ÷ ၁၀၀ = <b>${f2(mi)}</b> သိန်း<br>အတိုးစုစုပေါင်း = ${f2(mi)} × ${loc(String(M))} = <b>${f2(mi*M)}</b> သိန်း<br>ပြန်ရငွေ = ${f2(P)} + ${f2(mi*M)} = <b>${f2(last.sTot)}</b> သိန်း`;
+   $('exC').innerHTML='<b>ဥပမာ</b> — ပထမ လ အနည်းငယ်<br>'+rows.slice(0,3).map(x=>`${loc(String(x.i))} လ: ${f2(x.open)} × ${pct} ÷ ၁၀၀ = ${f2(x.ci)} → ${f2(x.open)} + ${f2(x.ci)} = <b>${f2(x.cTot)}</b>`).join('<br>')+(M>3?`<br>… ဒီလိုပဲ ${loc(String(M))} လ အထိ ဆက်တွက်ရင် <b>${f2(last.cTot)}</b> သိန်း ရပါတယ် (အောက်က ဇယားထဲမှာ လတိုင်း ပါပါတယ်)`:'');
+   $('exQ').innerHTML=`<li>အရင်းငွေ <b>${f2(P)}</b> ကို ရိုက်ပါ။</li><li><b>× ${f}</b> ကို နှိပ်ပါ (၁ + ${pct} ÷ ၁၀၀ = ${f})။</li><li><b>=</b> ကို လ အရေအတွက် (${loc(String(M))} ကြိမ်) နှိပ်ပါ။ calculator အများစုမှာ = ထပ်နှိပ်တိုင်း ${f} နဲ့ ထပ်မြှောက်ပေးပါတယ်။</li><li>နောက်ဆုံး ထွက်လာတဲ့ ဂဏန်းက အတိုးပေါ်အတိုး ပြန်ရငွေ <b>${f2(last.cTot)}</b> သိန်း ဖြစ်ပါတယ်။</li>`;
+   $('exD').innerHTML=`<b>ဥပမာ</b> — ${f2(last.cTot)} − ${f2(last.sTot)} = <b style="color:var(--green)">+${f2(last.d)}</b> သိန်း (= +${f0(last.d*1e5)} ကျပ်)`;}
+  try{localStorage.setItem('calcIn',JSON.stringify({p:$('p').value,r:$('r').value,m:$('m').value}))}catch(e){}
+}
+
+try{const s=JSON.parse(localStorage.getItem('calcIn')||'null');if(s){$('p').value=s.p;$('r').value=s.r;$('m').value=s.m}}catch(e){}
+for(const id of['p','r','m'])$(id).addEventListener('input',render);
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){$('m').value=loc(b.dataset.m);render()}});
+const ro=new ResizeObserver(()=>D&&draw(D));ro.observe($('fig'));
+render();
+}
+</script>
+</body>
+</html>
