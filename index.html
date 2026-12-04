@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#103E40">
+<meta name="color-scheme" content="only light">
 <title>အတိုး တွက်စက်</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23103E40'/%3E%3Cpath d='M14 45 L52 37' stroke='%23F7F4E9' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M14 45 C30 38 44 36 52 17' stroke='%23FFBE24' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,8 +15,8 @@
    PICTURE: brand mark (ivory line, gold curve) + three result panels, gold on deep teal for the difference.
    COLOUR and TYPE: deep teal #103E40, marigold #FFBE24, ledger paper #F7F4E9, white inputs; Noto Sans Myanmar for labels and digits.
    LAYOUT: header, inputs, results; one column on phones, two above 900px; tables right-aligned. */
-:root{color-scheme:light dark;--teal:#103E40;--gold:#FFBE24;--paper:#F7F4E9;--bg:light-dark(#F7F4E9,#0A2A2B);--card:light-dark(#FFFFFF,#103E40);--panel:light-dark(#EFEADA,#174B4D);--ink:light-dark(#103E40,#F7F4E9);--soft:light-dark(#4D6B6C,#B9CCCB);--line:light-dark(#D9D3BF,#2A5E60);--field:light-dark(#FFFFFF,#0A2A2B);--goldtint:light-dark(#FFF1CC,#3A4A2A);--goldink:light-dark(#7A5400,#FFBE24)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:only light;--teal:#103E40;--gold:#FFBE24;--paper:#F7F4E9;--bg:light-dark(#F7F4E9,#0A2A2B);--card:light-dark(#FFFFFF,#103E40);--panel:light-dark(#EFEADA,#174B4D);--ink:light-dark(#103E40,#F7F4E9);--soft:light-dark(#4D6B6C,#B9CCCB);--line:light-dark(#D9D3BF,#2A5E60);--field:light-dark(#FFFFFF,#0A2A2B);--goldtint:light-dark(#FFF1CC,#3A4A2A);--goldink:light-dark(#7A5400,#FFBE24)}
+:root[data-theme]{color-scheme:only light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Noto Sans Myanmar","Myanmar Text",Padauk,sans-serif;overflow-x:clip}
 .band{padding:clamp(18px,4vw,44px) max(4vw,14px);max-width:1240px;margin:auto}
@@ -45,7 +46,6 @@ input:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 button{font:inherit;font-size:16px;min-height:44px;padding:2px 16px;border-radius:999px;border:2px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer;line-height:1.8}
 button[aria-pressed=true]{background:var(--teal);color:var(--paper);border-color:var(--teal)}
-:root[data-theme=dark] button[aria-pressed=true]{background:var(--gold);color:var(--teal);border-color:var(--gold)}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .res{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:560px){.res{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.box.d{grid-column:1/-1}}
@@ -55,7 +55,6 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .box .k{color:var(--soft);font-size:16px;line-height:1.9}
 .box .k div{white-space:nowrap}
 .box.d{background:var(--teal);color:var(--paper)}
-:root[data-theme=dark] .box.d{background:#0A2A2B;border:1px solid var(--gold)}
 .box.d .big{color:var(--gold);font-size:clamp(32px,6.5vw,48px)}
 .box.d .k{color:#D6E2DF}
 .box.d .note2{font-size:14px;color:#B9CCCB;margin-top:6px;line-height:1.8}
